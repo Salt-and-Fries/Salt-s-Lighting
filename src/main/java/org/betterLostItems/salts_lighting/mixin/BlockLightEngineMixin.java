@@ -882,6 +882,9 @@ public abstract class BlockLightEngineMixin {
             if (access.salts$shapeOccludes(previousState, nextState, direction)) {
                 return false;
             }
+            if (access.salts$getLightOpacity(nextState) >= CircularNeighborStep.MAX_VANILLA_LEVEL) {
+                return false;
+            }
 
             previousState = nextState;
         }
