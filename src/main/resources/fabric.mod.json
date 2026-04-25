@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "salts_lighting",
+  "version": "${version}",
+  "name": "Salt's Lighting",
+  "description": "This mod changes the lighting to be more logical",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/salts_lighting/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.betterLostItems.salts_lighting.client.Salts_lightingDataGenerator"
+    ],
+    "client": [
+      "org.betterLostItems.salts_lighting.client.Salts_lightingClient"
+    ],
+    "main": [
+      "org.betterLostItems.salts_lighting.Salts_lighting"
+    ]
+  },
+  "mixins": [
+    "salts_lighting.mixins.json",
+    {
+      "config": "salts_lighting.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
